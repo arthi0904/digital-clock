@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Clock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #1e1e2f;
+      font-family: Arial, sans-serif;
+    }
+
+    .clock {
+      background: #000;
+      color: #00ffcc;
+      padding: 30px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    }
+
+    .time {
+      font-size: 3rem;
+      letter-spacing: 2px;
+    }
+
+    .ampm {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-left: 5px;
+    }
+
+    .date {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .time {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock">
+    <div class="time">
+      <span id="time">00:00:00</span>
+      <span class="ampm" id="ampm">AM</span>
+    </div>
+    <div class="date" id="date"></div>
+  </div>
+
+  <script>
+  function updateClock() {
+    const now = new Date();
+
+    let hours24 = now.getHours(); // 0 - 23
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    let ampm = hours24 >= 12 ? "PM" : "AM";
+
+    let hours = hours24 % 12;
+    hours = hours === 0 ? 12 : hours;
+
+    hours = hours < 10 ? "0" + hours : hours;
+    minutes = minutes < 10 ? "0" + minutes : minutes;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    document.getElementById("time").innerText =
+      hours + ":" + minutes + ":" + seconds;
+    document.getElementById("ampm").innerText = ampm;
+
+    const options = {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    };
+
+    document.getElementById("date").innerText =
+      now.toLocaleDateString("en-IN", options);
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+
+</body>
+</html>
